@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Conductor version to build (e.g. 3.32.5). Empty = latest stable release."
+        description: "Conductor version to build (e.g. 3.34.5). Empty = latest stable release."
         required: false
         default: ""
       force:
