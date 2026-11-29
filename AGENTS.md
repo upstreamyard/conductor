@@ -7,7 +7,7 @@ Instructions for AI agents and coding assistants working with this repository or
 | Key | Value |
 |---|---|
 | Image | `upstreamyard/conductor` (Docker Hub), `ghcr.io/upstreamyard/conductor` |
-| Tags | `<version>` (e.g. `3.32.5`), `<major>.<minor>` (e.g. `3.32`), `latest`. Stable releases only, never `-rc` |
+| Tags | `<version>` (e.g. `3.34.5`), `<major>.<minor>` (e.g. `3.34`), `latest`. Stable releases only, never `-rc` |
 | Platforms | `linux/amd64`, `linux/arm64` |
 | Ports | `8080` REST API (`/api`), Swagger UI (`/swagger-ui/index.html`); `5000` UI (nginx, proxies `/api` to `localhost:8080`) |
 | Health | `GET /health` on 8080. Process only, does not check the database |
@@ -57,8 +57,8 @@ Layout:
 Build and test locally:
 
 ```bash
-git clone --depth 1 --branch v3.32.5 https://github.com/conductor-oss/conductor.git upstream
-docker build -t conductor:dev --build-arg CONDUCTOR_VERSION=3.32.5 .
+git clone --depth 1 --branch v3.34.5 https://github.com/conductor-oss/conductor.git upstream
+docker build -t conductor:dev --build-arg CONDUCTOR_VERSION=3.34.5 .
 ./scripts/smoke-test.sh conductor:dev
 CONDUCTOR_IMAGE=conductor:dev docker compose up -d
 ```

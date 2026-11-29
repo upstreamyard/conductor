@@ -13,7 +13,7 @@ Multi-arch (`amd64`, `arm64`), signed container images for [Conductor OSS](https
 | Docker Hub | `upstreamyard/conductor` |
 | GitHub Container Registry | `ghcr.io/upstreamyard/conductor` |
 
-**Tags:** `latest`, `<major>.<minor>` (e.g. `3.32`), `<version>` (e.g. `3.32.5`, matching the [Conductor releases](https://github.com/conductor-oss/conductor/releases)). Only stable releases are built: release candidates (`-rc`) never get a tag here, and `latest` always points to the newest stable release. New releases are built automatically within 24 hours.
+**Tags:** `latest`, `<major>.<minor>` (e.g. `3.34`), `<version>` (e.g. `3.34.5`, matching the [Conductor releases](https://github.com/conductor-oss/conductor/releases)). Only stable releases are built: release candidates (`-rc`) never get a tag here, and `latest` always points to the newest stable release. New releases are built automatically within 24 hours.
 
 ## At a glance
 
@@ -94,7 +94,7 @@ Two things to know (both tested):
 | `SERVER_PORT` | `8080` | The UI on `5000` proxies to `localhost:8080`, so keep the default if you use the UI |
 | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, … | – | Optional keys for Conductor's LLM tasks. Without them the server logs `cannot init ... model` errors at startup. These are harmless |
 
-All properties and their defaults: the Conductor project's [`application.properties`](https://github.com/conductor-oss/conductor/blob/main/server/src/main/resources/application.properties). Like the Conductor project's own image, the server is built with the Elasticsearch 7 client. OpenSearch and Elasticsearch 8 need a different build of the server and aren't included. Tested here: SQLite (default) and PostgreSQL for persistence, queues and indexing.
+All properties and their defaults: the Conductor project's [`application.properties`](https://github.com/conductor-oss/conductor/blob/main/server/src/main/resources/application.properties). Like the Conductor project's own image, the server is built with the Elasticsearch 8 client: for indexing in Elasticsearch 8, set `CONDUCTOR_INDEXING_TYPE=elasticsearch8`, `CONDUCTOR_ELASTICSEARCH_URL=http://<host>:9200` and `CONDUCTOR_ELASTICSEARCH_VERSION=8`. Elasticsearch 7 and OpenSearch need a different build of the server and aren't included. Tested here: SQLite (default) and PostgreSQL for persistence, queues and indexing, and Elasticsearch 8.19 for indexing (with PostgreSQL for persistence and queues).
 
 ## Kubernetes
 
