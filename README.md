@@ -2,7 +2,9 @@
 
 # Conductor container image
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Conductor in production? Email an engineer](https://img.shields.io/badge/Running_Conductor_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Conductor%20image%3A%20&body=What%20we%20run%20Conductor%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this image?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Conductor%20image%3A%20)**
 
 Multi-arch (`amd64`, `arm64`), signed container images for [Conductor OSS](https://github.com/conductor-oss/conductor), the open-source workflow orchestration engine originally built at Netflix. Server and UI in one image.
 
@@ -105,6 +107,8 @@ A Helm chart for this image is in preparation in [`upstreamyard/helm-charts`](ht
 - Run **one replica** for now. Conductor's default workflow lock is `local_only`, also in the Conductor project's PostgreSQL example config, so several replicas aren't safe without a distributed lock. Multi-replica setups will be tested and documented with the Helm chart.
 - Pass passwords as environment variables from a Secret (`SPRING_DATASOURCE_PASSWORD`), not in a config file.
 
+> **Want to run several replicas, or not sure about your manifests?** [Tell us about your setup](mailto:contact@upstreamyard.com?subject=Conductor%20on%20Kubernetes%3A%20) and we'll share what we found while testing.
+
 ## Verifying images
 
 Images are signed keylessly with [cosign](https://github.com/sigstore/cosign) and include an SBOM and SLSA provenance:
@@ -131,5 +135,19 @@ Same layout as the Conductor project's own image `conductoross/conductor` (`dock
 - release candidates are never tagged. The Conductor project's `latest` sometimes points to an RC.
 
 ## Support
+
+### Talk to the people who build this image
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Conductor%20image%3A%20&body=What%20we%20run%20Conductor%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this image read and answer it.
+
+You can write to us about:
+
+- **setup:** config, database and Kubernetes manifests;
+- **problems:** a failing upgrade, workflows that hang, a container that won't start;
+- **security:** hardened or minimal images, custom base images, CVEs in the image.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
 
 Issues with the image: [open an issue here](https://github.com/upstreamyard/conductor/issues). Issues with Conductor itself: [conductor-oss/conductor](https://github.com/conductor-oss/conductor/issues).
